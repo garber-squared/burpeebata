@@ -128,6 +128,8 @@ flutter build apk --release --dart-define=PRODUCTION=true
 
 `.github/workflows/deploy-google-play.yml` builds a signed app bundle against production Firebase and uploads it to Google Play. Every push to `master` goes to the internal track, except changes to Markdown files or `docs/` only. Run it by hand from the Actions tab to choose another track.
 
+Releases are uploaded as drafts, because Google Play rejects anything else until the app has been published once. Roll each one out by hand in Play Console. After the app is published, change both `draft` defaults in the workflow to `completed`.
+
 The version code is 100 + the workflow run number. The version name comes from `pubspec.yaml`.
 
 Set these in the GitHub repository settings:

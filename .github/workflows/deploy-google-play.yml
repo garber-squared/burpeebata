@@ -18,7 +18,7 @@ on:
         description: Release status (use draft until the app has been published once)
         type: choice
         options: [completed, draft]
-        default: completed
+        default: draft
 
 permissions:
   contents: read
@@ -105,4 +105,6 @@ jobs:
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           mappingFile: build/app/outputs/mapping/release/mapping.txt
           tracks: ${{ inputs.track || 'internal' }}
-          status: ${{ inputs.status || 'completed' }}
+          # Google Play only accepts drafts until the app has been published once.
+          # After that, change this fallback to 'completed'.
+          status: ${{ inputs.status || 'draft' }}
