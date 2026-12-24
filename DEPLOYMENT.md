@@ -124,6 +124,19 @@ The APK will be in `build/app/outputs/flutter-apk/app-release.apk`
 flutter build apk --release --dart-define=PRODUCTION=true
 ```
 
+#### Automatic deployment
+
+`.github/workflows/deploy-google-play.yml` builds a signed app bundle against production Firebase and uploads it to Google Play. Every push to `master` goes to the internal track, except changes to Markdown files or `docs/` only. Run it by hand from the Actions tab to choose another track.
+
+The version code is 100 + the workflow run number. The version name comes from `pubspec.yaml`.
+
+Set these in the GitHub repository settings:
+
+- **Secrets**: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`
+- **Variables**: `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`
+
+The service account needs release access to the app in Play Console, and the workload identity provider must trust this repository. Google Play requires the first bundle to be uploaded by hand.
+
 ### iOS (App Store)
 
 iOS builds are not yet configured. To add iOS support:

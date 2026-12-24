@@ -58,11 +58,24 @@ android {
         versionName flutterVersionName
     }
 
+    // Set by the Google Play deploy workflow.
+    def releaseKeystore = System.getenv('ANDROID_KEYSTORE_FILE')
+
+    signingConfigs {
+        if (releaseKeystore) {
+            release {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig signingConfigs.debug
+            // Local builds fall back to the debug keys, so `flutter run --release` works.
+            signingConfig releaseKeystore ? signingConfigs.release : signingConfigs.debug
         }
     }
 }
