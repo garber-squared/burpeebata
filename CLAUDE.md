@@ -282,6 +282,14 @@ Deploy rules: `firebase deploy --only firestore:rules`
 ./import_workouts.sh <user_id> <csv_file>
 ```
 
+## Morning Reminder (Android only)
+
+An opt-in daily notification to exercise, set from the account menu (`lib/screens/reminder_screen.dart`).
+`ReminderService` talks over a method channel to native code in `android/app/src/main/kotlin/com/burpeebata/app/`:
+`MorningReminder.kt` holds the settings and shows the notification, and `MorningReminderWorker.kt` checks every
+15 minutes (WorkManager) whether it's due: once a day, within 4 hours of the wake-up time, unless the local `workouts` key
+already has a workout for that day (`ReminderWindow.kt`).
+
 ## Audio System
 
 **AudioService** (`lib/services/audio_service.dart`)

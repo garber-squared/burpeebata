@@ -5,12 +5,14 @@ import '../models/burpee_type.dart';
 import '../models/workout_config.dart';
 import '../models/workout_template.dart';
 import '../providers/auth_provider.dart';
+import '../services/reminder_service.dart';
 import '../services/storage_service.dart';
 import 'timer_screen.dart';
 import 'history_screen.dart';
 import 'saved_workouts_screen.dart';
 import 'workout_builder_screen.dart';
 import 'profile_screen.dart';
+import 'reminder_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -189,6 +191,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         MaterialPageRoute(builder: (_) => const ProfileScreen()),
                       );
                       break;
+                    case 'reminder':
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const ReminderScreen()),
+                      );
+                      break;
                     case 'signout':
                       await authProvider.signOut();
                       break;
@@ -204,6 +212,17 @@ class _HomeScreenState extends State<HomeScreen> {
                             Icon(Icons.person),
                             SizedBox(width: 8),
                             Text('Profile'),
+                          ],
+                        ),
+                      ),
+                    if (ReminderService.isSupported)
+                      const PopupMenuItem(
+                        value: 'reminder',
+                        child: Row(
+                          children: [
+                            Icon(Icons.notifications),
+                            SizedBox(width: 8),
+                            Text('Morning Reminder'),
                           ],
                         ),
                       ),
